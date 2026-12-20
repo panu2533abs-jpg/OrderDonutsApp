@@ -4,10 +4,42 @@
     <base target="_top">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Order Donuts</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* ให้สโครลเกิดภายใน iframe เป็นหลัก */
+            background-color: #ffffff;
+        }
+        .frame-wrap {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh; /* ปรับตามความสูงจริงของหน้าจอมือถือ */
+            -webkit-overflow-scrolling: touch;
+        }
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
 </head>
 <body>
-    <iframe style="width: 100%; height: 100vh;" scrolling="yes" src="https://script.google.com/macros/s/AKfycbymyacbgXkyw1mMg4fsfRgZBZCqxBg5nO3wcG3ZeWDGggUkdn4KokpxUfxzi2OSBl7Z/exec" frameborder="0"></iframe>
+    <div class="frame-wrap">
+        <iframe
+            src="https://script.google.com/macros/s/AKfycbymyacbgXkyw1mMg4fsfRgZBZCqxBg5nO3wcG3ZeWDGggUkdn4KokpxUfxzi2OSBl7Z/exec"
+            title="Order Donuts"
+            loading="lazy"
+            allow="clipboard-write; payment">
+        </iframe>
+    </div>
 </body>
 </html>
